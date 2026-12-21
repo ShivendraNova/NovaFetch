@@ -175,6 +175,8 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
 
         //initViews
         searchBar = view.findViewById(R.id.search_bar)
+        val emptyPanel = view.findViewById<View>(R.id.nova_empty)
+        view.findViewById<View>(R.id.nova_find).setOnClickListener { searchBar?.performClick() }
         searchView = view.findViewById(R.id.search_view)
         appBarLayout = view.findViewById(R.id.home_appbarlayout)
         materialToolbar = view.findViewById(R.id.home_toolbar)
@@ -220,7 +222,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
 
         initToolbarMenu()
 
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             resultViewModel.paginatedItems.collectLatest {
                 homeAdapter.submitData(it)
             }
@@ -234,13 +236,13 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
 
                 progressBar.isVisible = loadingItems && size > 0
                 if(resultViewModel.repository.itemCount.value > 1 || resultViewModel.repository.itemCount.value == -1){
-                    showDownloadAllFab = size > 1 && firstResult!!.playlistTitle.isNotEmpty() && !loadingItems
+                    showDownloadAllFab = size > 1 && !firstResult?.playlistTitle.isNullOrEmpty() && !loadingItems
                     downloadAllFab!!.isVisible = showDownloadAllFab
                 }else if (resultViewModel.repository.itemCount.value == 1){
                     if (sharedPreferences!!.getBoolean("download_card", true)){
-                        if(size == 1 && quickLaunchSheet && parentFragmentManager.findFragmentByTag("downloadSingleSheet") == null){
+                        if(firstResult != null && size == 1 && quickLaunchSheet && parentFragmentManager.findFragmentByTag("downloadSingleSheet") == null){
                             showSingleDownloadSheet(
-                                firstResult!!,
+                                firstResult,
                                 DownloadType.valueOf(sharedPreferences!!.getString("preferred_download_type", "video")!!)
                             )
                         }
@@ -253,20 +255,21 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
             }
         }
 
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             resultViewModel.totalCount.collectLatest {
                 totalCount = it
+                emptyPanel.isVisible = it == 0 && !loadingItems
                 searchBar?.menu?.findItem(R.id.select_range)?.isVisible = it >= 3
             }
         }
 
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             resultViewModel.firstResult.collectLatest {
                 firstResult = it
             }
         }
 
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             resultViewModel.playlistResults.collectLatest {
                 updateMultiplePlaylistResults(it
                     .filter { it2 -> it2 != "YTDLNIS_SEARCH" }
@@ -307,7 +310,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
             }
         }
 
-        mainActivity?.onBackPressedDispatcher?.addCallback(this) {
+        mainActivity?.onBackPressedDispatcher?.addCallback(viewLifecycleOwner) {
             if (searchView?.isShowing == true) {
                 searchView?.hide()
             }else{
@@ -315,7 +318,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
             }
         }
 
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             launch{
                 resultViewModel.uiState.collectLatest { res ->
                     if (res.errorMessage != null){
@@ -341,6 +344,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
                     }
 
                     loadingItems = res.processing
+                    emptyPanel.isVisible = totalCount == 0 && !loadingItems
                     progressBar.isVisible = loadingItems && totalCount > 0
                     if (res.processing){
                         recyclerView?.setPadding(0,0,0,0)
@@ -358,7 +362,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
             }
         }
 
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             launch{
                 downloadViewModel.alreadyExistsUiState.collectLatest { res ->
                     if (res.isNotEmpty()){

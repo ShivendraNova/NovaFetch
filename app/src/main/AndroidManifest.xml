@@ -48,10 +48,10 @@
         android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|locale"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
-        android:icon="@mipmap/ic_launcher"
-        android:label="YTDLnis"
+        android:icon="@mipmap/nova_icon"
+        android:label="@string/nova_name"
         android:requestLegacyExternalStorage="true"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/nova_icon"
         android:supportsRtl="true"
         android:theme="@style/BaseTheme"
         tools:ignore="DataExtractionRules"
@@ -393,9 +393,9 @@
             android:name=".quickDownloadShareAlias"
             android:targetActivity=".receiver.ShareActivity"
             android:enabled="false"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@mipmap/nova_icon"
             android:label="@string/quick_download"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:roundIcon="@mipmap/nova_icon"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -411,8 +411,8 @@
         <activity-alias
             android:name=".Default"
             android:enabled="true"
-            android:icon="@mipmap/ic_launcher"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:icon="@mipmap/nova_icon"
+            android:roundIcon="@mipmap/nova_icon"
             android:configChanges="locale"
             android:launchMode="singleTask"
             android:targetActivity=".MainActivity"

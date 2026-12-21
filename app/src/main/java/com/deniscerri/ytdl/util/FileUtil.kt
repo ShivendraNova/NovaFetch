@@ -476,7 +476,7 @@ object FileUtil {
     }
 
     fun getDefaultApplicationPath() : String {
-        return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)?.absolutePath + File.separator + "YTDLnis"
+        return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)?.absolutePath + File.separator + "NovaFetch"
     }
 
     fun getDownloadArchivePath(context: Context) : String {
@@ -512,28 +512,25 @@ object FileUtil {
     }
 
 
+    fun mediaType(context: Context, uri: Uri): String {
+        val provided = runCatching { context.contentResolver.getType(uri) }.getOrNull()
+        if (!provided.isNullOrBlank() && provided !in listOf("application/octet-stream", "*/*")) return provided
+        val ext = uri.lastPathSegment.orEmpty().substringAfterLast('.', "").lowercase()
+        return MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "*/*"
+    }
+
     fun openFileIntent(context: Context, downloadPath: String) {
-        val uri = if (downloadPath.startsWith("content://")) downloadPath.toUri()
-            else runCatching { FileProvider.getUriForFile(context, context.packageName + ".fileprovider", File(downloadPath)) }.getOrNull()
-
-        if (uri == null){
-            Toast.makeText(context, "Error opening file!", Toast.LENGTH_SHORT).show()
-        }else{
-            val ext = downloadPath.substring(downloadPath.lastIndexOf(".") + 1).lowercase()
-            val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "*/*"
-
+        runCatching {
+            val uri = if (downloadPath.startsWith("content://")) downloadPath.toUri()
+                else FileProvider.getUriForFile(context, context.packageName + ".fileprovider", File(downloadPath))
             val intent = Intent(Intent.ACTION_VIEW)
-                .setDataAndType(uri, mime)
+                .setDataAndType(uri, mediaType(context, uri))
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-
-            runCatching {
-                context.startActivity(intent)
-            }.onFailure {
-                Toast.makeText(context, it.message ?: "Error opening file!", Toast.LENGTH_SHORT).show()
-            }
+            if (context !is android.app.Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        }.onFailure {
+            Toast.makeText(context, com.deniscerri.ytdl.R.string.nova_open_error, Toast.LENGTH_SHORT).show()
         }
-
     }
 
     fun shareFileIntent(context: Context, paths: List<String>){

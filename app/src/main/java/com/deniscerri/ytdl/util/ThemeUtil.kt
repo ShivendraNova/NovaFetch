@@ -61,7 +61,7 @@ object ThemeUtil {
         @DrawableRes val iconResource: Int,
         val activityAlias: String
     ) {
-        object Default : AppIcon(R.string.auto, R.mipmap.ic_launcher, "Default")
+        object Default : AppIcon(R.string.auto, R.mipmap.nova_icon, "Default")
         object Light : AppIcon(R.string.light, R.mipmap.ic_launcher_light, "LightIcon")
         object Dark : AppIcon(R.string.dark, R.mipmap.ic_launcher_dark, "DarkIcon")
         object Blue : AppIcon(R.string.blue, R.mipmap.ic_launcher_blue, "BlueIcon")
@@ -147,25 +147,18 @@ object ThemeUtil {
     }
 
     fun getThemeColor(context: Context, colorCode: Int): Int {
-        val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
-        val accent = sharedPreferences.getString("theme_accent", "blue")
-        return if (accent == "blue"){
-            "d43c3b".toInt(16)
-        }else{
-            val value = TypedValue()
-            context.theme.resolveAttribute(colorCode, value, true)
-            value.data
-        }
-
+        val value = TypedValue()
+        if (!context.theme.resolveAttribute(colorCode, value, true)) return android.graphics.Color.GRAY
+        return if (value.resourceId != 0) context.getColor(value.resourceId) else value.data
     }
 
     /**
      * Get the styled app name
      */
     fun getStyledAppName(context: Context): Spanned {
-        val colorPrimary = getThemeColor(context, androidx.appcompat.R.attr.colorPrimaryDark)
+        val colorPrimary = getThemeColor(context, androidx.appcompat.R.attr.colorPrimary)
         val hexColor = "#%06X".format(0xFFFFFF and colorPrimary)
-        return "<span  style='color:$hexColor';>YTDL</span>nis"
+        return "<b>Nova<font color='$hexColor'>Fetch</font></b>"
             .parseAsHtml(HtmlCompat.FROM_HTML_MODE_COMPACT)
     }
 

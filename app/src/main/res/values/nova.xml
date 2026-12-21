@@ -1,0 +1,12 @@
+<resources>
+    <string name="nova_name" translatable="false">NovaFetch</string>
+    <string name="nova_open_error">Cannot open this file. Check that it exists and a compatible player is installed.</string>
+    <style name="NovaTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.025</item>
+    </style>
+    <color name="nova_ink">#102340</color>
+    <string name="nova_empty_title">Find your next download</string>
+    <string name="nova_empty_body">Paste a link or search by name. Choose audio, video and quality before saving.</string>
+    <string name="nova_find">Find media</string>
+</resources>
