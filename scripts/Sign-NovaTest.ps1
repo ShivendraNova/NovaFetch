@@ -15,7 +15,7 @@ foreach ($abi in @('universal') + $abis) {
     if ($source.Count -ne 1) { throw "Unexpected inputs for $abi" }
     $sourcePath = $source[0].FullName
     $info = & "$tools/aapt.exe" dump badging $sourcePath
-    if ($LASTEXITCODE -or $info -match 'application-debuggable' -or !($info -match "^package: name='io.github.shivendranova.novafetch' .*versionName='1.9.1.3'")) { throw "Invalid build $abi" }
+    if ($LASTEXITCODE -or $info -match 'application-debuggable' -or !($info -match "^package: name='io.github.shivendranova.novafetch' .*versionName='1.9.1.4'")) { throw "Invalid build $abi" }
     $archive = [IO.Compression.ZipFile]::OpenRead($sourcePath)
     try {
         $names = $archive.Entries.FullName
@@ -27,7 +27,7 @@ foreach ($abi in @('universal') + $abis) {
             }
         }
     } finally { $archive.Dispose() }
-    $out = Join-Path $dest.FullName "NovaFetch-1.9.1.3-TEST-$abi.apk"
+    $out = Join-Path $dest.FullName "NovaFetch-1.9.1.4-TEST-$abi.apk"
     $secret = Get-Content -Raw "$keyDir/secret.dpapi" | ForEach-Object { ConvertTo-SecureString $_.Trim() }
     try {
         $env:NOVA_STORE = [Net.NetworkCredential]::new('', $secret).Password

@@ -1,4 +1,4 @@
-# NovaFetch 1.9.1.3 | Android test build
+# NovaFetch 1.9.1.4 | Android test build
 
 NovaFetch is an independent modification of [YTDLnis](https://github.com/deniscerri/ytdlnis/tree/7465fddfe325fad9904bdcf2ae0d6a0cdc8a8396) under the upstream GNU GPL. The original license and contributor history remain in this checkout. This fork is not an official upstream build. The upstream distribution links do not apply to NovaFetch.
 
@@ -27,4 +27,4 @@ Stop on any failed command. The signing step requires the original owner's Windo
 
 Use the universal APK or the matching architecture-specific APK. Android 7.0 or higher is required. The package is io.github.shivendranova.novafetch. Existing YTDLnis data is not automatically imported. Use only media you have permission to download. Treat URLs, logs, cookies and backups as private. Test credentials are unnecessary for onboarding.
 
-This is a local testing build. No production release or public distribution is intended. Review third-party runtime licenses, corresponding source obligations and device compatibility before redistribution. Native runtime libraries and yt-dlp plugins are inherited third-party components. Changes to upstream Android behavior use the approved limited Kotlin exception. No separate first-party native service is added.
+The owner authorized publication as a testing pre-release. See the release notes, dependency records and THIRD-PARTY.md for validation scope and component sources. Native runtime libraries and yt-dlp plugins are inherited third-party components. Changes to upstream Android behavior use the approved limited Kotlin exception. No separate first-party native service is added.

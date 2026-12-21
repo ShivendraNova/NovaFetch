@@ -131,3 +131,10 @@
 
 -keepattributes RuntimeVisibleAnnotations,AnnotationDefault
 -dontobfuscate
+
+# The application reads ZIP archives only. Commons Compress probes these optional
+# XZ and Zstandard backends, which are not bundled or used by NovaFetch.
+-dontwarn com.github.luben.zstd.ZstdInputStream
+-dontwarn org.tukaani.xz.MemoryLimitException
+-dontwarn org.tukaani.xz.SingleXZInputStream
+-dontwarn org.tukaani.xz.XZInputStream

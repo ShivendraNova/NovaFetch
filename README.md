@@ -4,7 +4,7 @@
 
 Save a video, keep just the audio, or queue a playlist. Paste a link, choose a stream and check the destination before you download. NovaFetch uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) for extraction and FFmpeg for media processing.
 
-**Android 7+** · **Light and dark themes** · **[Build from source](#build-from-source)** · **[Changes](NOVAFETCH.md)**
+**[Download testing pre-releases](https://github.com/ShivendraNova/NovaFetch/releases)** · **Android 7+** · **Light and dark themes** · **[Build from source](#build-from-source)** · **[Changes](NOVAFETCH.md)**
 
 ## Inside the app
 
@@ -43,7 +43,7 @@ The screenshots are actual Android 16 emulator captures. Version 1.9.1.3 downloa
 
 ## Build from source
 
-This repository provides source code. No production APK is published here. Use JDK 21, Android SDK 36 and Build Tools 35.0.0. Create an untracked `local.properties` with `sdk.dir` pointing to the SDK.
+Testing APKs and matching source are published under Releases. Choose one APK for your device and read the release notes before installation. Use JDK 21, Android SDK 36 and Build Tools 35.0.0. Create an untracked `local.properties` with `sdk.dir` pointing to the SDK.
 
 ```sh
 ./gradlew :app:assembleFdroidDebug
