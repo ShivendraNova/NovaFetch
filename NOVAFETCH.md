@@ -1,4 +1,4 @@
-# NovaFetch 1.9.1.4 | Android test build
+# NovaFetch 1.9.1.5 | Android test build
 
 NovaFetch is an independent modification of [YTDLnis](https://github.com/deniscerri/ytdlnis/tree/7465fddfe325fad9904bdcf2ae0d6a0cdc8a8396) under the upstream GNU GPL. The original license and contributor history remain in this checkout. This fork is not an official upstream build. The upstream distribution links do not apply to NovaFetch.
 

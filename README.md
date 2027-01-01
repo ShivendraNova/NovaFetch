@@ -41,7 +41,7 @@ These are [output choices](app/src/main/res/values/arrays.xml). Availability dep
 
 ## Verification
 
-The welcome screen shows 1.9.1.5 on Android 15. The remaining screenshots show the earlier Android 16 test build. Version 1.9.1.3 downloaded MP4 (H.264 and AAC), WebM (VP9 and Opus) and MP3 from a local HTTP server. All three files decoded successfully. A local WAV download opened in Android AudioPreview and preserved all 88,200 PCM samples. A total of 26 JVM and 14 Python tests passed. The test suite covers metadata, package versions, lyrics and media sections. Live service compatibility varies.
+All six screenshots show NovaFetch 1.9.1.5 on Android 15. The emulator downloaded an eight-second MP4 from a local HTTP server. FFmpeg decoded the saved file without errors. Version 1.9.1.3 downloaded MP4 (H.264 and AAC), WebM (VP9 and Opus) and MP3 from a local HTTP server. All three files decoded successfully. A local WAV download opened in Android AudioPreview and preserved all 88,200 PCM samples. A total of 26 JVM and 14 Python tests passed. The test suite covers metadata, package versions, lyrics and media sections. Live service compatibility varies.
 
 ## Build from source
 
