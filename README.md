@@ -4,7 +4,9 @@
 
 Save a video, keep just the audio, or queue a playlist. Paste a link, choose a stream and check the destination before you download. NovaFetch uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) for extraction and FFmpeg for media processing.
 
-**[Download testing pre-releases](https://github.com/ShivendraNova/NovaFetch/releases)** · **Android 7+** · **Light and dark themes** · **[Build from source](#build-from-source)** · **[Changes](NOVAFETCH.md)**
+[![Download APK](https://img.shields.io/badge/Download-Universal%20APK-13B8CF?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShivendraNova/NovaFetch/releases/download/v1.9.1.5-test.1/NovaFetch-1.9.1.5-TEST-universal.apk)
+
+**[Other APK variants](https://github.com/ShivendraNova/NovaFetch/releases/latest)** · **Android 7+** · **Light and dark themes** · **[Build from source](#build-from-source)** · **[Changes](NOVAFETCH.md)**
 
 ## Inside the app
 
